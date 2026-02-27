@@ -1,71 +1,73 @@
-# Frontend Repo
+# React + TypeScript + Vite
 
-Welcome to the Frontend team's repository!
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-This repo is part of the **Intake & Delivery** workflow managed at the org level.
+Currently, two official plugins are available:
 
-## 🔗 Intake & Delivery Integration
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-- **Intake requests** live in: [accenture-engineering-lab/work-intake](https://github.com/accenture-engineering-lab/work-intake)
-- **Delivery issues** in this repo are labeled with `from-intake`
-- **Org project:** [Intake & Delivery](https://github.com/orgs/accenture-engineering-lab/projects) — track all work across repos
+## React Compiler
 
-## 📋 Creating an Issue
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-If your issue comes from an **intake request**:
+## Expanding the ESLint configuration
 
-1. Add label: `from-intake`
-2. Reference the intake issue in the description:
-   ```markdown
-   ## Related Intake Request
-   Part of: [accenture-engineering-lab/work-intake#42](https://github.com/accenture-engineering-lab/work-intake/issues/42)
-   ```
-3. Add to org Project "Intake & Delivery"
-4. Set Project fields:
-   - Status: Planned (or In progress)
-   - Priority: (copy from intake)
-   - Domain: Frontend
-   - Target repo(s): work-intake-demo-frontend-repo
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 📖 Using Copilot Agents
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-When creating delivery issues from a plan, use the **Delivery Issue Writer** agent:
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-→ [accenture-engineering-lab/work-intake/agents/4-delivery-issue-agent.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/agents/4-delivery-issue-agent.md)
-
-When writing a PR, use the **PR Scribe** agent:
-
-→ [accenture-engineering-lab/work-intake/agents/5-pr-agent.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/agents/5-pr-agent.md)
-
-## 📂 Agents Directory (Local Copy)
-
-Optional: Copy agents to this repo under `.agents/` folder. See [SYNC.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/SYNC.md) in work-intake for sync strategies.
-
-## 🚀 Workflow Overview
-
-```
-Requester submits intake in work-intake
-          ↓
-Triager generates delivery plan (Copilot)
-          ↓
-Implementer creates delivery issues here (labeled from-intake)
-          ↓
-Developer builds and submits PR
-          ↓
-Triager closes intake when all work is done
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-## 🤝 Contributing
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## 📚 Resources
-
-- [Intake & Delivery Docs](https://github.com/accenture-engineering-lab/work-intake)
-- [Setup Guide](https://github.com/accenture-engineering-lab/work-intake/blob/main/SETUP.md)
-- [Demo Instructions](https://github.com/accenture-engineering-lab/work-intake/blob/main/INSTRUCTIONS.md)
-- [Workflow Agents](https://github.com/accenture-engineering-lab/work-intake/tree/main/agents)
-
----
-
-**Questions?** Reach out in `#eng-intake` or see the work-intake README.
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
