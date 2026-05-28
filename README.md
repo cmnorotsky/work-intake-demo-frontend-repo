@@ -6,9 +6,9 @@ This repo is part of the **Intake & Delivery** workflow managed at the org level
 
 ## 🔗 Intake & Delivery Integration
 
-- **Intake requests** live in: [accenture-engineering-lab/work-intake](https://github.com/accenture-engineering-lab/work-intake)
+- **Intake requests** live in: [cmnorotsky/work-intake](https://github.com/cmnorotsky/work-intake)
 - **Delivery issues** in this repo are labeled with `from-intake`
-- **Org project:** [Intake & Delivery](https://github.com/orgs/accenture-engineering-lab/projects) — track all work across repos
+- **Org project:** [Intake & Delivery](https://github.com/orgs/cmnorotsky/projects) — track all work across repos
 
 ## 📋 Creating an Issue
 
@@ -18,7 +18,7 @@ If your issue comes from an **intake request**:
 2. Reference the intake issue in the description:
    ```markdown
    ## Related Intake Request
-   Part of: [accenture-engineering-lab/work-intake#42](https://github.com/accenture-engineering-lab/work-intake/issues/42)
+   Part of: [cmnorotsky/work-intake#42](https://github.com/cmnorotsky/work-intake/issues/42)
    ```
 3. Add to org Project "Intake & Delivery"
 4. Set Project fields:
@@ -31,15 +31,15 @@ If your issue comes from an **intake request**:
 
 When creating delivery issues from a plan, use the **Delivery Issue Writer** agent:
 
-→ [accenture-engineering-lab/work-intake/agents/4-delivery-issue-agent.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/agents/4-delivery-issue-agent.md)
+→ [cmnorotsky/work-intake/agents/4-delivery-issue-agent.md](https://github.com/cmnorotsky/work-intake/blob/main/agents/4-delivery-issue-agent.md)
 
 When writing a PR, use the **PR Scribe** agent:
 
-→ [accenture-engineering-lab/work-intake/agents/5-pr-agent.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/agents/5-pr-agent.md)
+→ [cmnorotsky/work-intake/agents/5-pr-agent.md](https://github.com/cmnorotsky/work-intake/blob/main/agents/5-pr-agent.md)
 
 ## 📂 Agents Directory (Local Copy)
 
-Optional: Copy agents to this repo under `.agents/` folder. See [SYNC.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/SYNC.md) in work-intake for sync strategies.
+Optional: Copy agents to this repo under `.agents/` folder. See [SYNC.md](https://github.com/cmnorotsky/work-intake/blob/main/SYNC.md) in work-intake for sync strategies.
 
 ## 🚀 Workflow Overview
 
@@ -61,10 +61,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## 📚 Resources
 
-- [Intake & Delivery Docs](https://github.com/accenture-engineering-lab/work-intake)
-- [Setup Guide](https://github.com/accenture-engineering-lab/work-intake/blob/main/SETUP.md)
-- [Demo Instructions](https://github.com/accenture-engineering-lab/work-intake/blob/main/INSTRUCTIONS.md)
-- [Workflow Agents](https://github.com/accenture-engineering-lab/work-intake/tree/main/agents)
+- [Intake & Delivery Docs](https://github.com/cmnorotsky/work-intake)
+- [Setup Guide](https://github.com/cmnorotsky/work-intake/blob/main/SETUP.md)
+- [Demo Instructions](https://github.com/cmnorotsky/work-intake/blob/main/INSTRUCTIONS.md)
+- [Workflow Agents](https://github.com/cmnorotsky/work-intake/tree/main/agents)
 
 ---
 

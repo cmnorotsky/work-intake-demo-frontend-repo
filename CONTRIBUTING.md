@@ -10,7 +10,7 @@ If your work comes from an **intake request**, follow these steps:
 2. **Link the intake:**
    ```markdown
    ## Related Intake Request
-   This is part of: accenture-engineering-lab/work-intake#<number>
+   This is part of: cmnorotsky/work-intake#<number>
    ```
 3. **Add to org Project:** "Intake & Delivery"
 4. **Set Project fields:**
@@ -28,7 +28,7 @@ Open Copilot Chat → Paste from agents/4-delivery-issue-agent.md →
 Include deliverable text + intake link → Copy output → Create issue here
 ```
 
-See: [accenture-engineering-lab/work-intake/agents](https://github.com/accenture-engineering-lab/work-intake/tree/main/agents)
+See: [cmnorotsky/work-intake/agents](https://github.com/cmnorotsky/work-intake/tree/main/agents)
 
 ### Creating a PR
 
@@ -76,6 +76,6 @@ refactor/component-cleanup
 
 ## Questions?
 
-- See [work-intake/CONTRIBUTING.md](https://github.com/accenture-engineering-lab/work-intake/blob/main/CONTRIBUTING.md)
+- See [work-intake/CONTRIBUTING.md](https://github.com/cmnorotsky/work-intake/blob/main/CONTRIBUTING.md)
 - Slack: `#eng-intake`
-- Org workflow: [work-intake](https://github.com/accenture-engineering-lab/work-intake)
+- Org workflow: [work-intake](https://github.com/cmnorotsky/work-intake)
